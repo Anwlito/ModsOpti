@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090712">
+<title>ModsOpti</title>
+<style>
+@font-face{font-family:AnwFont;src:url("fuente.ttf") format("truetype");font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:dark}
+html,body{min-height:100%;width:100%}
+body{
+  min-height:100vh;overflow-x:hidden;background:#090712;color:white;
+  font-family:AnwFont,Arial,sans-serif;
+}
+#fondo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(4,2,14,.42),rgba(5,3,16,.76)),
+  radial-gradient(ellipse at 50% 0%,rgba(0,220,255,.17),transparent 60%)}
+header{padding:clamp(22px,5vh,48px) 18px 18px;text-align:center}
+h1{font-size:clamp(2.4rem,8vw,5.3rem);letter-spacing:.07em;text-shadow:0 0 14px #00d9ff,0 0 35px #8d31ff}
+.intro{margin-top:8px;color:#d9faff;font:600 14px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+.grid{
+  width:min(1100px,94vw);margin:20px auto 55px;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(190px,42vw),1fr));
+  gap:clamp(14px,3vw,28px);align-items:start
+}
+.mod{
+  color:inherit;text-decoration:none;display:flex;flex-direction:column;align-items:center;
+  gap:12px;padding:16px 12px 18px;border:1px solid rgba(124,235,255,.28);
+  border-radius:18px;background:rgba(8,10,28,.62);backdrop-filter:blur(7px);
+  box-shadow:0 8px 25px rgba(0,0,0,.25);transition:transform .18s,border-color .18s,box-shadow .18s;
+  min-height:165px
+}
+.mod:hover,.mod:focus-visible{transform:translateY(-5px) scale(1.025);border-color:#54f4ff;box-shadow:0 0 22px rgba(0,225,255,.2);outline:none}
+.mod img.icon{width:clamp(78px,11vw,120px);height:clamp(78px,11vw,120px);object-fit:contain;filter:drop-shadow(0 5px 8px rgba(0,0,0,.4))}
+.mod img.name{width:min(100%,220px);max-height:55px;object-fit:contain}
+.mod .fallback{font-size:clamp(1rem,3vw,1.4rem);text-align:center;text-shadow:0 0 8px #00d9ff}
+#backButton{
+  position:fixed;z-index:5;top:10px;right:10px;width:clamp(68px,10vw,100px);
+  aspect-ratio:297/270;border:0;padding:0;background:transparent;cursor:pointer;
+  filter:drop-shadow(0 0 9px rgba(0,225,255,.45));touch-action:manipulation
+}
+#backButton canvas{display:block;width:100%;height:100%;overflow:visible}
+#backButton:focus-visible{outline:2px solid #6df7ff;outline-offset:4px;border-radius:10px}
+footer{text-align:center;padding:0 15px 22px;color:rgba(255,255,255,.65);font:12px Arial,sans-serif}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mod{padding:12px 7px;min-height:140px}.intro{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<img id="fondo" src="fondo.png" alt="">
+<header>
+  <h1>MODSOPTI</h1>
+  <p class="intro">Mods optimizados</p>
+</header>
+
+<main class="grid" aria-label="Mods disponibles">
+  <a class="mod" href="https://www.mediafire.com/file/y1ndjgkwgyfbzsu/impostor+infected.zip/file" target="_blank" rel="noopener noreferrer">
+    <img class="icon" src="ImpostorInfected.png" alt="">
+    <img class="name" src="ImpostorinfectedName.png" alt="Impostor Infected">
+  </a>
+  <a class="mod" href="https://www.mediafire.com/file/okgr4p5vyxseeer/Funkin+Em+Verade.zip/file" target="_blank" rel="noopener noreferrer">
+    <img class="icon" src="FunkinEmVerade.png" alt="Funkin Em Verade">
+  </a>
+  <a class="mod" href="https://app.mediafire.com/folder/10cc6fofl6eyp" target="_blank" rel="noopener noreferrer">
+    <img class="icon" src="FNFDasito.png" alt="">
+    <img class="name" src="FNFDasitoName.png" alt="FNFDasito">
+  </a>
+  <a class="mod" href="https://www.mediafire.com/file/pgw5uo3l9byk5xr/Forsaken-2.12_PORT.zip/file" target="_blank" rel="noopener noreferrer">
+    <img class="icon" src="Forsaken.png" alt="">
+    <img class="name" src="ForsakenName.png" alt="Forsaken">
+  </a>
+  <a class="mod" href="https://www.mediafire.com/file/hxpn3ytyhz4jcy2/FNF+VS+IMPOSTOR+2025+PICO+MIX+RECREATION+(NEW+VERSION).rar/file" target="_blank" rel="noopener noreferrer">
+    <img class="icon" src="VsImpostor.png" alt="">
+    <img class="name" src="VsImpostorName.png" alt="Vs Impostor">
+  </a>
+  <a class="mod" href="https://gamebanana.com/mods/621145" target="_blank" rel="noopener noreferrer">
+    <img class="icon" src="psychvsvslice.png" alt="">
+    <img class="name" src="psychvsvsliceName.png" alt="Psych vs V-Slice">
+  </a>
+  <a class="mod" href="https://www.mediafire.com/file/6xutymyi78xk8r6/BRICKED+UP+PORT+OPTIMIZED.zip/file" target="_blank" rel="noopener noreferrer">
+    <img class="icon" src="BrickedUp.png" alt="">
+    <img class="name" src="BrickedUpName.png" alt="Bricked Up">
+  </a>
+  <a class="mod" href="https://app.mediafire.com/folder/srqyucozu72di/Mods_Optimized_%28Optimizados%29" target="_blank" rel="noopener noreferrer">
+    <img class="icon" src="Deathmach.png" alt="">
+    <img class="name" src="DeathmachName.png" alt="Deathmach">
+  </a>
+</main>
+
+<button id="backButton" aria-label="Volver a Anwlito Socials" title="Volver">
+  <canvas id="backCanvas" width="297" height="270"></canvas>
+</button>
+
+<audio id="music" src="Music.mp3" loop preload="auto"></audio>
+<audio id="backSound" preload="auto">
+  <source src="BackSound.mp3" type="audio/mpeg">
+  <source src="cancelMenu.ogg" type="audio/ogg">
+</audio>
+
+<script>
+(() => {
+  const atlas = new Image();
+  atlas.src = "backButton.png";
+  const canvas = document.getElementById("backCanvas");
+  const ctx = canvas.getContext("2d");
+  const button = document.getElementById("backButton");
+  const music = document.getElementById("music");
+  const backSound = document.getElementById("backSound");
+
+  // Coordenadas de los fotogramas back0000-back0022 del XML incluido.
+  const frames = [
+    [0,0,227,207,-35,-31,297,270],[0,0,227,207,-35,-31,297,270],
+    [0,0,227,207,-35,-31,297,270],[0,0,227,207,-35,-31,297,270],
+    [0,0,227,207,-35,-31,297,270],[232,0,255,232,-21,-19,297,270],
+    [492,0,297,270,0,0,297,270],[0,275,285,260,-6,-5,297,270],
+    [290,275,275,251,-11,-9,297,270],[570,275,261,238,-18,-16,297,270],
+    [0,540,215,196,-41,-37,297,270],[0,540,215,196,-41,-37,297,270],
+    [220,540,221,201,-38,-34,297,270],[220,540,221,201,-38,-34,297,270],
+    [0,0,227,207,-35,-31,297,270],[0,0,227,207,-35,-31,297,270],
+    [0,0,227,207,-35,-31,297,270],[0,0,227,207,-35,-31,297,270],
+    [0,0,227,207,-35,-31,297,270],[0,0,227,207,-35,-31,297,270],
+    [0,0,227,207,-35,-31,297,270],[0,0,227,207,-35,-31,297,270],
+    [0,0,227,207,-35,-31,297,270]
+  ];
+  let frame = 0, busy = false, raf = 0;
+  const draw = () => {
+    if (!atlas.complete || !atlas.naturalWidth) return;
+    ctx.clearRect(0,0,297,270);
+    const f = frames[frame];
+    ctx.drawImage(atlas, f[0],f[1],f[2],f[3], f[4],f[5],f[2],f[3]);
+  };
+  atlas.onload = draw;
+  draw();
+
+  // La música empieza tras el primer toque, para respetar las reglas del navegador.
+  const startMusic = () => {
+    music.volume = 0.45;
+    music.play().catch(() => {});
+    document.removeEventListener("pointerdown", startMusic);
+  };
+  document.addEventListener("pointerdown", startMusic, {once:true});
+
+  button.addEventListener("click", () => {
+    if (busy) return;
+    busy = true;
+    cancelAnimationFrame(raf);
+    backSound.currentTime = 0;
+    backSound.play().catch(() => {});
+    let i = 0;
+    const animate = () => {
+      frame = Math.min(i, frames.length - 1);
+      draw();
+      i++;
+      if (i < frames.length) {
+        raf = requestAnimationFrame(() => setTimeout(animate, 45));
+      } else {
+        window.location.href = "https://anwlito.github.io/anwlitoSocials/";
+      }
+    };
+    animate();
+  });
+})();
+</script>
+</body>
+</html>
