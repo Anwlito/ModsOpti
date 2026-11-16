@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -61,32 +62,45 @@ footer{text-align:center;padding:0 15px 22px;color:rgba(255,255,255,.65);font:12
     <img class="icon" src="ImpostorInfected.png" alt="">
     <img class="name" src="ImpostorinfectedName.png" alt="Impostor Infected">
   </a>
+
   <a class="mod" href="https://www.mediafire.com/file/okgr4p5vyxseeer/Funkin+Em+Verade.zip/file" target="_blank" rel="noopener noreferrer">
     <img class="icon" src="FunkinEmVerade.png" alt="Funkin Em Verade">
   </a>
+
   <a class="mod" href="https://app.mediafire.com/folder/10cc6fofl6eyp" target="_blank" rel="noopener noreferrer">
     <img class="icon" src="FNFDasito.png" alt="">
     <img class="name" src="FNFDasitoName.png" alt="FNFDasito">
   </a>
+
   <a class="mod" href="https://www.mediafire.com/file/pgw5uo3l9byk5xr/Forsaken-2.12_PORT.zip/file" target="_blank" rel="noopener noreferrer">
     <img class="icon" src="Forsaken.png" alt="">
     <img class="name" src="ForsakenName.png" alt="Forsaken">
   </a>
+
   <a class="mod" href="https://www.mediafire.com/file/hxpn3ytyhz4jcy2/FNF+VS+IMPOSTOR+2025+PICO+MIX+RECREATION+(NEW+VERSION).rar/file" target="_blank" rel="noopener noreferrer">
     <img class="icon" src="VsImpostor.png" alt="">
     <img class="name" src="VsImpostorName.png" alt="Vs Impostor">
   </a>
+
   <a class="mod" href="https://gamebanana.com/mods/621145" target="_blank" rel="noopener noreferrer">
     <img class="icon" src="psychvsvslice.png" alt="">
     <img class="name" src="psychvsvsliceName.png" alt="Psych vs V-Slice">
   </a>
+
   <a class="mod" href="https://www.mediafire.com/file/6xutymyi78xk8r6/BRICKED+UP+PORT+OPTIMIZED.zip/file" target="_blank" rel="noopener noreferrer">
     <img class="icon" src="BrickedUp.png" alt="">
     <img class="name" src="BrickedUpName.png" alt="Bricked Up">
   </a>
+
   <a class="mod" href="https://app.mediafire.com/folder/srqyucozu72di/Mods_Optimized_%28Optimizados%29" target="_blank" rel="noopener noreferrer">
     <img class="icon" src="Deathmach.png" alt="">
     <img class="name" src="DeathmachName.png" alt="Deathmach">
+  </a>
+
+  <!-- NUEVO MOD: LPDMCORRUPTION -->
+  <a class="mod" href="https://www.mediafire.com/file/fm8sebnu2erurzq/FNF_Las_Perrerias_De_Mike_Corruption_Port_Opti.zip/file" target="_blank" rel="noopener noreferrer">
+    <img class="icon" src="LPDMCORRUPTION.png" alt="">
+    <img class="name" src="LPDMCORRUPTIONName.png" alt="LPDMCORRUPTION">
   </a>
 </main>
 
@@ -110,7 +124,6 @@ footer{text-align:center;padding:0 15px 22px;color:rgba(255,255,255,.65);font:12
   const music = document.getElementById("music");
   const backSound = document.getElementById("backSound");
 
-  // Coordenadas de los fotogramas back0000-back0022 del XML incluido.
   const frames = [
     [0,0,227,207,-35,-31,297,270],[0,0,227,207,-35,-31,297,270],
     [0,0,227,207,-35,-31,297,270],[0,0,227,207,-35,-31,297,270],
@@ -125,41 +138,49 @@ footer{text-align:center;padding:0 15px 22px;color:rgba(255,255,255,.65);font:12
     [0,0,227,207,-35,-31,297,270],[0,0,227,207,-35,-31,297,270],
     [0,0,227,207,-35,-31,297,270]
   ];
+
   let frame = 0, busy = false, raf = 0;
+
   const draw = () => {
     if (!atlas.complete || !atlas.naturalWidth) return;
     ctx.clearRect(0,0,297,270);
     const f = frames[frame];
     ctx.drawImage(atlas, f[0],f[1],f[2],f[3], f[4],f[5],f[2],f[3]);
   };
+
   atlas.onload = draw;
   draw();
 
-  // La música empieza tras el primer toque, para respetar las reglas del navegador.
   const startMusic = () => {
     music.volume = 0.45;
     music.play().catch(() => {});
     document.removeEventListener("pointerdown", startMusic);
   };
+
   document.addEventListener("pointerdown", startMusic, {once:true});
 
   button.addEventListener("click", () => {
     if (busy) return;
     busy = true;
+
     cancelAnimationFrame(raf);
     backSound.currentTime = 0;
     backSound.play().catch(() => {});
+
     let i = 0;
+
     const animate = () => {
       frame = Math.min(i, frames.length - 1);
       draw();
       i++;
+
       if (i < frames.length) {
         raf = requestAnimationFrame(() => setTimeout(animate, 45));
       } else {
         window.location.href = "https://anwlito.github.io/anwlitoSocials/";
       }
     };
+
     animate();
   });
 })();
